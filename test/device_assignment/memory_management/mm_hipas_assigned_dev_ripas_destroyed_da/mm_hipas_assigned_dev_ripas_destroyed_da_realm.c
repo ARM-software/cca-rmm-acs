@@ -299,8 +299,8 @@ void mm_hipas_assigned_dev_ripas_destroyed_da_realm(void)
     /* Test intent: RIPAS=DESTROYED and HIPAS=ASSIGNED_DEV, instruction fetch
      * => REC exit due to data abort
      */
-    LOG(TEST, "RIPAS=DESTROYED and HIPAS=ASSIGNED_DEV, data access =>"
-                        "REC exit due to data abort\n");
+    LOG(TEST, "RIPAS=DESTROYED and HIPAS=ASSIGNED_DEV\n");
+    LOG(TEST, "Data access => REC exit due to data abort\n");
     val_exception_setup(NULL, synchronous_exception_handler);
     val_memset(&g_sea_params, 0, sizeof(g_sea_params));
     g_sea_params.abort_type = EC_DATA_ABORT_SAME_EL;
