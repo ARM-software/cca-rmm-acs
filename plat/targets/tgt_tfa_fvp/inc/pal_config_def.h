@@ -12,10 +12,14 @@
 #define WFX_ITERATIONS  10
 
 /*
- * Set this to dmtf_spec_measurement_value in the measurements.json used by the
- * selected FVP PCI endpoint. Update it when that JSON value changes.
+ * Set this to the raw measurement bytes the selected FVP PCI endpoint
+ * decodes from dmtf_spec_measurement_value in measurements.json.
+ * Update it when the measurement bytes change.
  */
-#define PLATFORM_SPDM_MEASUREMENT_REFERENCE "10000000100000003000000020000000"
+#define PLATFORM_SPDM_MEASUREMENT_REFERENCE { \
+    0x10, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, \
+    0x30, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00  \
+}
 
 /* Total number of CPUs(PEs) in system. ACS requires minimum of 2 CPUs.
  * Example:

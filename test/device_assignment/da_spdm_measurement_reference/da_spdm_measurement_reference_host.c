@@ -72,7 +72,7 @@ static uint32_t check_measurement_reference(void *context, bool response,
 
 void da_spdm_measurement_reference_host(void)
 {
-    static const char reference[] = PLATFORM_SPDM_MEASUREMENT_REFERENCE;
+    static const uint8_t reference[] = PLATFORM_SPDM_MEASUREMENT_REFERENCE;
     const mbedtls_md_info_t *sha256;
     val_host_realm_ts realm;
     val_host_pdev_ts pdev;
@@ -109,8 +109,7 @@ void da_spdm_measurement_reference_host(void)
 
     sha256 = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
     if ((sha256 == NULL) ||
-        mbedtls_md(sha256, (const unsigned char *)reference,
-                   sizeof(reference) - 1U, check.expected)) {
+        mbedtls_md(sha256, reference, sizeof(reference), check.expected)) {
         LOG(ERROR, "Could not hash the FVP measurement reference\n");
         val_set_status(RESULT_FAIL(VAL_ERROR_POINT(1)));
         return;
