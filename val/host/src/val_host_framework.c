@@ -292,6 +292,14 @@ static void val_host_test_dispatch(bool primary_cpu_boot)
                 }
             }
 
+            /* Index zero is reserved for the sentinel at the start of test_list. */
+            if ((test_num_start == 0U) || (test_num_end == 0U))
+            {
+                LOG(ERROR, "SUITE_TEST_RANGE: test '%s' not found in this build\n",
+                    (test_num_start == 0U) ? start_test_name : end_test_name);
+                return;
+            }
+
             val_sort_indices(&test_num_start, &test_num_end);
             if ((val_nvm_write(VAL_NVM_OFFSET(NVM_END_TEST_NUM_INDEX),
                                                     &test_num_end, sizeof(test_num_end))))

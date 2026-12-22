@@ -94,7 +94,7 @@ make
 - -DSREC_CAT=<path_to_srec_cat> To concatenate acs_host.bin and acs_realm.bin into acs_non_secure.bin binaries.
 - -DVERBOSE=<verbose_level>. Print verbosity level. Supported print levels are 1(INFO & above), 2(DEBUG & above), 3(TEST & above), 4(WARN & ERROR) and 5(ERROR). Default value is 3.
 - -DCMAKE_BUILD_TYPE=<build_type>: Chooses between a debug and release build. It can take either release or debug as values. The default value is release.
-- -DSUITE_TEST_RANGE="<test_start_name>;<test_end_name>" is to select range of tests for build. All tests under -DSUITE are considered by default if not specified.
+- Use `-DSUITE_TEST_RANGE=<test_name>` to run one test or `-DSUITE_TEST_RANGE="<start_name>;<end_name>"` to run an inclusive range in test database order. Both names must exist in the selected build. If a name is missing, the Host reports it before running any tests. Omit this option to run the selected suite.
 - -RMM_ACS_TARGET_QCBOR=<path_for_pre_fetched_cbor_folder> overrides the default QCBOR submodule path (`external/qcbor`) when a different local source checkout is required.
 - -DSECURE_TEST_ENABLE=<value_to_enable_secure_test> Enable secure test macro definition and it will run secure test in regression. Valid value is 1. By default this macro will not define and secure test will not run in regression.
 - -DRMM_SPEC_VER=<value_to_select_specification_version> Select the Specification version to test against. Current supported values are RMM_V_2_0 and ALL. If this flag is not set during compilation, ALL is selected by default.
