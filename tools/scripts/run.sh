@@ -221,10 +221,10 @@ ${arg_acs_build_dir}/output/$suite/$testcase/acs_non_secure.bin@${arg_acs_ns_pre
     find . -type f | grep "test_report.log\b" | xargs cat | tee $regression_report_logfile
 fi
 
-total_tests=`grep -c "Suite=" $regression_report_logfile`
-total_pass=`grep -c "Result => Passed" $regression_report_logfile`
-total_skip=`grep -c "Result => Skipped" $regression_report_logfile`
-#total_fail=`grep -c "Result => Failed" $regression_report_logfile`
+# val_report_status() prints "Result=...". Also accept the older "Result => ..." format.
+total_tests=$(grep -c 'Suite=' "$regression_report_logfile")
+total_pass=$(grep -Ec '(^|[[:space:]])Result(=| => )Passed([[:space:]]|$)' "$regression_report_logfile")
+total_skip=$(grep -Ec '(^|[[:space:]])Result(=| => )Skipped([[:space:]]|$)' "$regression_report_logfile")
 total_fail=$(($total_tests - $total_pass - $total_skip))
 
 echo "
